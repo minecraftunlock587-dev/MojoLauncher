@@ -30,8 +30,7 @@ import git.artdeell.mojo.extra.ExtraConstants;
 import git.artdeell.mojo.extra.ExtraCore;
 import git.artdeell.mojo.extra.ExtraListener;
 import git.artdeell.mojo.fragments.MainMenuFragment;
-import git.artdeell.mojo.fragments.MicrosoftLoginFragment;
-import git.artdeell.mojo.fragments.SelectAuthFragment;
+import git.artdeell.mojo.fragments.LocalLoginFragment;
 import git.artdeell.mojo.instances.Instance;
 import git.artdeell.mojo.instances.InstanceInstaller;
 import git.artdeell.mojo.instances.Instances;
@@ -84,7 +83,7 @@ public class LauncherActivity extends BaseActivity {
         // Allow starting the add account only from the main menu, should it be moved to fragment itself ?
         if(!(fragment instanceof MainMenuFragment)) return false;
 
-        Tools.swapFragment(this, SelectAuthFragment.class, SelectAuthFragment.TAG, null);
+        Tools.swapFragment(this, LocalLoginFragment.class, LocalLoginFragment.TAG, null);
         return false;
     };
 
@@ -228,6 +227,10 @@ public class LauncherActivity extends BaseActivity {
         mProgressLayout.observe(ProgressLayout.DOWNLOAD_VERSION_LIST);
         mProgressLayout.observe(ProgressLayout.INSTANCE_INSTALL);
         mProgressLayout.observe(ProgressLayout.DATA_MIGRATION);
+             if(savedInstanceState == null && Accounts.getCurrent() == null) {
+         Tools.swapFragment(this, LocalLoginFragment.class, LocalLoginFragment.TAG, null);
+             }
+        
     }
 
     @Override
@@ -264,7 +267,11 @@ public class LauncherActivity extends BaseActivity {
 
     /** Custom implementation to feel more natural when a backstack isn't present */
     @Override
-    public void onBackPressed() {
+    public void  @Override
+ public void onBackPressed() {
+     super.onBackPressed();
+    }
+    {
         MicrosoftLoginFragment fragment = (MicrosoftLoginFragment) getVisibleFragment(MicrosoftLoginFragment.TAG);
         if(fragment != null){
             if(fragment.canGoBack()){

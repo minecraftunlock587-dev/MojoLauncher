@@ -1,8 +1,5 @@
 package git.artdeell.mojo.prefs.screens;
 
-
-import android.Manifest;
-import android.app.Activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
@@ -31,27 +28,7 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
 
     @Override
     public void onCreatePreferences(Bundle b, String str) {
-        mVisibilityUpdater = this::updateVisibility;
         addPreferencesFromResource(R.xml.pref_main);
-        setupNotificationRequestPreference();
-    }
-
-    private void updateVisibility(){
-        requirePreference("notification_permission_request").setVisible(!getLauncherActivity().checkForPermission(33, Manifest.permission.POST_NOTIFICATIONS));
-    }
-
-    private void setupNotificationRequestPreference() {
-        Preference mRequestNotificationPermissionPreference = requirePreference("notification_permission_request");
-        Activity activity = getActivity();
-        if(activity instanceof LauncherActivity) {
-            mRequestNotificationPermissionPreference.setOnPreferenceClickListener(preference -> {
-                ((LauncherActivity) activity).askForPermission(33, Manifest.permission.POST_NOTIFICATIONS);
-                return true;
-            });
-        }else{
-            mRequestNotificationPermissionPreference.setVisible(false);
-        }
-        updateVisibility();
     }
 
     @Override
@@ -79,12 +56,14 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
         if(preference != null) return preference;
         throw new IllegalStateException("Preference "+key+" is null");
     }
+
     @SuppressWarnings("unchecked")
     protected <T extends Preference> T requirePreference(CharSequence key, Class<T> preferenceClass) {
         Preference preference = requirePreference(key);
         if(preferenceClass.isInstance(preference)) return (T)preference;
         throw new IllegalStateException("Preference "+key+" is not an instance of "+preferenceClass.getSimpleName());
     }
+
     protected LauncherActivity getLauncherActivity(){
         return ((LauncherActivity) getActivity());
     }

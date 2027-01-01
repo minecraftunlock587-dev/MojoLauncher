@@ -47,6 +47,8 @@ import git.artdeell.mojo.tasks.mojson.MoJsonExtras;
 import git.artdeell.mojo.tasks.AsyncVersionList;
 import git.artdeell.mojo.tasks.mojson.MoJsonDownloader;
 import git.artdeell.mojo.utils.NotificationUtils;
+import git.artdeell.mojo.modding.fabric.FabriclikeUtils;
+import java.io.IOException;
 
 public class LauncherActivity extends BaseActivity {
     public static final String SETTING_FRAGMENT_TAG = "SETTINGS_FRAGMENT";
@@ -104,10 +106,34 @@ public class LauncherActivity extends BaseActivity {
 
         Instance selectedInstance = Instances.loadSelectedInstance();
 
-        if(selectedInstance == null) {
-            Toast.makeText(this, R.string.no_instance, Toast.LENGTH_LONG).show();
-            return false;
-        }
+             if(selectedInstance == null) {
+         Toast.makeText(this, "Installing Fabric 1.16.5 (0.20.1)...", Toast.LENGTH_LONG).show();
+         MojoApplication.sExecutorService.execute(() -> {
+             try {
+                 String versionId = FabriclikeUtils.FABRIC_UTILS.install("1.16.5", "0.20.1");
+                 if(versionId == null) {
+                     Tools.runOnUiThread(() -> Toast.makeText(this, "Fabric download failed! Check internet.", Toast.LENGTH_LONG).show());
+                     return;
+                 }
+                 Instances.createInstance(i -> {
+                     i.name = "Fabric 1.16.5";
+                     i.icon = FabriclikeUtils.FABRIC_UTILS.getIconName();
+                     i.versionId = versionId;
+                 }, versionId);
+                 Tools.runOnUiThread(() -> {
+                     if(Instances.loadSelectedInstance() != null) {
+                         ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true);
+                     } else {
+                         Toast.makeText(this, "Fabric 1.16.5 Ready! Press PLAY again.", Toast.LENGTH_LONG).show();
+                     }
+                 });
+             } catch (IOException e) {
+                 Tools.showErrorRemote(e);
+             }
+         });
+         return false;
+             }
+        
 
         if(selectedInstance.installer != null) {
             selectedInstance.installer.start();

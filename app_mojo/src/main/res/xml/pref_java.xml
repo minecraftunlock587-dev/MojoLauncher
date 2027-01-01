@@ -16,7 +16,7 @@
 
         <SwitchPreferenceCompat
             android:defaultValue="true"
-            android:icon="@drawable/ic_px_run"
+            android:icon="@drawable/ic_px_java_run"
             android:key="java_sandbox"
             android:summary="@string/mcl_setting_java_sandbox_subtitle"
             android:title="@string/mcl_setting_java_sandbox" />

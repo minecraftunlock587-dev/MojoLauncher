@@ -26,28 +26,6 @@ jobs:
         with:
           submodules: true
 
-      - name: Get LTW
-        uses: dawidd6/action-download-artifact@v6
-        continue-on-error: true
-        with:
-          repo: MojoLauncher/LTW
-          workflow: android.yml
-          workflow_conclusion: success
-          name: output-aar
-          path: app_mojo/libs
-
-      - name: Get Mesa
-        uses: dawidd6/action-download-artifact@v6  
-        continue-on-error: true
-        with:
-          github_token: ${{ secrets.MESA_ACTIONS }}
-          repo: MojoLauncher/mesa-unified2
-          workflow: android.yml
-          workflow_conclusion: success
-          branch: mojo/26.3
-          name: mesa-aar
-          path: app_mojo/libs
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.14.5"

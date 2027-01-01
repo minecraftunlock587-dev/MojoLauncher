@@ -267,20 +267,8 @@ public class LauncherActivity extends BaseActivity {
 
     /** Custom implementation to feel more natural when a backstack isn't present */
     @Override
-    public void  @Override
  public void onBackPressed() {
      super.onBackPressed();
-    }
-    {
-        MicrosoftLoginFragment fragment = (MicrosoftLoginFragment) getVisibleFragment(MicrosoftLoginFragment.TAG);
-        if(fragment != null){
-            if(fragment.canGoBack()){
-                fragment.goBack();
-                return;
-            }
-        }
-
-        super.onBackPressed();
     }
 
     @SuppressWarnings("SameParameterValue")

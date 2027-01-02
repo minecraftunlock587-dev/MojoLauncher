@@ -91,7 +91,11 @@ public class JREUtils {
 
         if(LauncherPreferences.PREF_BIG_CORE_AFFINITY) envMap.put("POJAV_BIG_CORE_AFFINITY", "1");
         if(LauncherPreferences.PREF_ALSOFT_FORCE_OPENSL) envMap.put("ALSOFT_DRIVERS", "opensl");
-
+		        envMap.put("LIBGL_MIPMAP", "3");
+        envMap.put("LIBGL_SHRINK", "0");
+        envMap.put("LIBGL_NPOT", "2");
+        envMap.put("LIBGL_NOERROR", "1");
+		
         overrideEnvVars(envMap);
 
         for (Map.Entry<String, String> env : envMap.entrySet()) {

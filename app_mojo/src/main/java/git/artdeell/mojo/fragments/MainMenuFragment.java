@@ -93,7 +93,7 @@ public class MainMenuFragment extends Fragment {
                 }
             }
             Intent intent = new Intent(requireContext(), AWTActivity.class);
-            intent.putExtra("modFile", jarFile);
+            intent.putExtra("modPath", jarFile.getAbsolutePath());
             startActivity(intent);
         } catch (Exception e) {
             Toast.makeText(getContext(), "Installer open error: " + e.getMessage(), Toast.LENGTH_LONG).show();

@@ -299,7 +299,7 @@ afterEvaluate {
     android.applicationVariants.configureEach { variant ->
         registrar.setVariant(variant)
 
-        registrar.projectJarDependency project(":forge_installer"), "components/forge_installer"
+		
         registrar.projectJarDependency project(":NoBlocklist"), "components/noblocklist"
 
 		if (variant.getName().toLowerCase().contains("full")) {
@@ -310,8 +310,6 @@ afterEvaluate {
 
         registrar.onlineJarDependency cacioJarUrl, "caciocavallo", "cacio-shared", "d0efb5aaba", "", "components/caciocavallo"
         registrar.onlineJarDependency cacioJarUrl, "caciocavallo", "cacio-androidnw", "d0efb5aaba", "", "components/caciocavallo"
-
-        registrar.onlineJarDependency cacioJarUrl, "caciocavallo17", "cacio-tta", "-411454b006-1", "-jar-with-dependencies", "components/caciocavallo17"
     }
 }
 

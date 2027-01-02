@@ -18,9 +18,9 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import git.artdeell.mojo.CustomControlsActivity;
-import git.artdeell.mojo.JavaGUILauncherActivity;
 import git.artdeell.mojo.R;
 import git.artdeell.mojo.Tools;
+import git.artdeell.mojo.awt.AWTActivity;
 import git.artdeell.mojo.extra.ExtraConstants;
 import git.artdeell.mojo.extra.ExtraCore;
 import git.artdeell.mojo.instances.Instance;
@@ -92,7 +92,7 @@ public class MainMenuFragment extends Fragment {
                     }
                 }
             }
-            Intent intent = new Intent(requireContext(), JavaGUILauncherActivity.class);
+            Intent intent = new Intent(requireContext(), AWTActivity.class);
             intent.putExtra("modFile", jarFile);
             startActivity(intent);
         } catch (Exception e) {

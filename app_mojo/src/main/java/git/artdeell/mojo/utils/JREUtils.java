@@ -95,6 +95,8 @@ public class JREUtils {
         envMap.put("LIBGL_SHRINK", "0");
         envMap.put("LIBGL_NPOT", "2");
         envMap.put("LIBGL_NOERROR", "1");
+		        envMap.put("LIBGL_VSYNC", "0");
+        envMap.put("LIBGL_BATCH", "1");
 		
         overrideEnvVars(envMap);
 
